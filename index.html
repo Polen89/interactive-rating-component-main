@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="styles/style.css">
+  
+  <title>Frontend Mentor | Interactive rating component</title>
+  
+</head>
+<body>
+
+  <!-- Rating state start -->
+<div class="card-container">
+  <div class="card rating-card">
+    <div class="card-icon">
+      <img src="images/icon-star.svg" alt="icon-star">
+    </div>
+    <h1>How did we do?</h1>
+    <div class="card-contents">
+      <p class="card-desc">
+        Please let us know how we did with your support request. All feedback is appreciated
+        to help us improve our offering!
+      </p>
+    </div>
+    <div class="card-rating">
+      <ul class="number-links">
+        <li><a href="#" datatype="1">1</a></li>
+        <li><a href="#" datatype="2">2</a></li>
+        <li><a href="#" datatype="3">3</a></li>
+        <li><a href="#" datatype="4">4</a></li>
+        <li><a href="#" datatype="5">5</a></li>
+      </ul>
+    </div>
+
+    <div class="btn-container">
+      <button class="sub-btn" id="submitBtn">Submit</button>
+    </div>
+  </div>
+  
+  <div class="card thank-you-card hidden" id="thankYouCard">
+    <img src="images/illustration-thank-you.svg" alt="Thank you illustration" class="thank-you-img">
+    
+    <p class="rating-pill">
+      You selected <span id="ratingValue">0</span> out of 5
+    </p>
+    
+    <h2>Thank you!</h2>
+    
+    <p class="card-desc">
+      We appreciate you taking the time to give a rating. If you ever need more support,
+      don’t hesitate to get in touch!
+    </p>
+  </div>
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Chris Polen</a>.
+  </footer>
+</div>
+<script>
+const ratingButtons = document.querySelectorAll('.number-links a');
+const submitBtn = document.querySelector('.sub-btn');
+const ratingCard = document.querySelector('.rating-card');
+const thankYouCard = document.querySelector('.thank-you-card');
+const ratingValue = document.getElementById('ratingValue');
+
+let selectedRating = null;
+
+ratingButtons.forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    ratingButtons.forEach((item) => item.classList.remove('active'));
+    
+    btn.classList.add('active');
+    selectedRating = btn.textContent.trim();
+  });
+});
+
+submitBtn.addEventListener('click', () => {
+  if (!selectedRating) return;
+  
+  ratingValue.textContent = selectedRating;
+  
+  ratingCard.classList.add('hidden');
+  thankYouCard.classList.remove('hidden')
+});
+</script>
+</body>
+</html>
